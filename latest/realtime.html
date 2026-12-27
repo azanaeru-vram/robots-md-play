@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ROBOTS.md 最新リアルタイム版</title>
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="./assets/realtime-C2UugoyX.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/version-og8-yz4q.js">
+    <link rel="stylesheet" crossorigin href="./assets/realtime-t3Su9w-n.css">
+  </head>
+  <body>
+    <main id="realtime">
+      <header class="rt-top">
+        <h1>ROBOTS.md 最新リアルタイム版 <small id="rt-rule-version"></small></h1>
+        <p><a href="../index.html">トップ</a> ｜ <a href="../realtime.html">初期リアルタイム版</a> ｜ <a href="../wiki/">Wiki</a> ｜ <a href="../replay/alpha-13.html">シーズン1リプレイ</a> ｜ <a href="./garage.html">ガレージ（機体・装備・ルール）</a></p>
+        <p><span id="rt-status" role="status"></span><span id="rt-time"></span></p>
+      </header>
+
+      <section class="rt-board" aria-label="対戦アリーナ">
+        <div class="rt-boards" role="group" aria-label="盤面の表示">
+          <button type="button" data-board-option="3d" aria-pressed="false">3D</button>
+          <button type="button" data-board-option="grid" aria-pressed="true">マス目</button>
+        </div>
+        <p id="rt-scene-note" role="status"></p>
+        <div id="rt-stage" hidden>
+          <canvas id="rt-canvas" role="img" aria-label="9×9の盤面を斜め上から見た3D表示。同じ内容を盤面の表と機体の状態欄でも読めます" aria-describedby="rt-stage-legend"></canvas>
+          <ul id="rt-stage-legend" class="rt-legend">
+            <li>足元の六角＝青機、三角＝橙機</li>
+            <li>チーム色（青・橙）の面＝移動先の予約</li>
+            <li>色の枠と縮む輪＝狙ったマス（命中の範囲ではありません）</li>
+            <li>床の細い線＝光弾の予定の道筋（目安）</li>
+            <li>小さい箱＝光弾</li>
+            <li>はじける破片＝接触点</li>
+            <li>灰色の×＝外れ</li>
+            <li>頭上の黄色い小さな輪＝硬直中</li>
+            <li>緑のひし形＝光る前の印（枠は置いた機体の色）</li>
+            <li>紫の二重の輪＝波紋の範囲の予告</li>
+            <li>黄色い床と十字＝点灯したマス</li>
+          </ul>
+          <label class="rt-check"><input id="rt-boxes" type="checkbox" autocomplete="off" /> 当たり判定の箱を表示</label>
+        </div>
+        <div id="rt-grid-box">
+          <table id="rt-grid" aria-label="9×9の盤面。列がx、行がy"></table>
+          <p>占有と予約のマス表示です。</p>
+          <ul class="rt-legend">
+            <li>青・橙＝機体（移動中は到着まで出発マス）</li>
+            <li>小数の座標＝移動中の実際の中心（当たりはこちらで判定）</li>
+            <li>矢印＝向き</li>
+            <li>予＝移動先の予約</li>
+            <li>狙＝狙ったマス</li>
+            <li>壁＝遮蔽物</li>
+            <li>◇＝光る前の印</li>
+            <li>波＝波紋の範囲の予告</li>
+            <li>✦＝点灯したマス</li>
+          </ul>
+        </div>
+        <p id="rt-layout"></p>
+      </section>
+
+      <section class="rt-controls" aria-label="試合の操作">
+        <button id="rt-start" type="button" class="primary">開始</button>
+        <button id="rt-pause" type="button">一時停止</button>
+        <button id="rt-reset" type="button">最初に戻す</button>
+        <button type="button" data-speed-option="1" aria-pressed="true">速度×1</button>
+        <button type="button" data-speed-option="2" aria-pressed="false">速度×2</button>
+      </section>
+
+      <section class="rt-colors" aria-label="外観の色">
+        <p id="rt-color-warning" role="status"></p>
+        <details>
+          <summary>外観の色（青機・橙機、見た目だけ）</summary>
+          <p>色は <code>#RRGGBB</code> の16進数で指定します。3D表示にすぐ反映し、試合中も変えられます。性能や判定は変わりません。</p>
+          <p>足元の台座（青＝六角、橙＝三角）、武器の演出、盤面のマス、機体欄は、元の色のままです。白い面と関節も変わりません。</p>
+          <p>武器の飾りのアクセントは、空欄なら従来の色（武器ごとの光の色など）です。指定すると飾りの色だけが変わり、演出の色は変わりません。二枠武器は、腕側が「腕の枠」、背中側が「肩の枠」の色です。ホバー脚にはベースの色の面がありません。</p>
+          <p>頭脳・思考エンジン・記憶枠は内部の部品で専用の形がないため、色の欄はありません。色は保存せず、再読み込みで初期色に戻ります。</p>
+          <div id="rt-color-teams"></div>
+        </details>
+      </section>
+
+      <form id="rt-setup" class="rt-setup" aria-label="両機の準備" autocomplete="off">
+        <h2>両機の準備</h2>
+        <p>青機と橙機を個別に組み立てられます。部品とカードの数値はすべて仮のゲーム値です。既定ではAPIなしの内蔵ルールで対戦します。</p>
+        <p id="rt-locked" hidden>マップや装備を変えるには「最初に戻す」を押してください。</p>
+        <fieldset id="rt-fields" aria-label="マップと青機の部品とカード"><legend>青機（マップ共通）</legend>
+          <label>マップ <select id="rt-map">
+            <option value="map1" selected>マップ1（既定）</option>
+            <option value="map2">マップ2</option>
+            <option value="map3">マップ3（格子）</option>
+          </select></label>
+          <label>脚 <select id="rt-legs" aria-describedby="rt-legs-note"></select></label>
+          <p id="rt-legs-note" class="rt-note">履帯には脚部方向に応じたゲーム内移動特性があります。</p>
+          <label>胴 <select id="rt-body"></select></label>
+          <label>頭 <select id="rt-head"></select></label>
+          <label>頭脳（方針・ルール式） <select id="rt-brain" aria-describedby="rt-brain-note"></select></label>
+          <label>思考エンジン <select id="rt-engine"></select></label>
+          <label>記憶枠 <select id="rt-memory" aria-describedby="rt-brain-note"></select></label>
+          <p id="rt-brain-note" class="rt-note">頭脳は内蔵のルールで動きます。記憶枠は、下の文書モードで本文があるときだけ文書の上限と最大ENの予約に使います。</p>
+          <label>二枠武器（腕と肩を占有） <select id="rt-dual" aria-describedby="rt-dual-card"></select></label>
+          <div id="rt-dual-card" class="rt-card" hidden><i aria-hidden="true"></i><p><strong></strong> <small></small></p></div>
+          <p id="rt-dual-note" hidden>
+            二枠武器が腕と肩の両方を使っています。個別の選択はできません（「使わない」に戻すと元の選択になります）。
+          </p>
+          <label>腕の武器 <select id="rt-arm" aria-describedby="rt-arm-card"></select></label>
+          <div id="rt-arm-card" class="rt-card" hidden><i aria-hidden="true"></i><p><strong></strong> <small></small></p></div>
+          <label>肩の武器 <select id="rt-shoulder" aria-describedby="rt-shoulder-card"></select></label>
+          <div id="rt-shoulder-card" class="rt-card" hidden><i aria-hidden="true"></i><p><strong></strong> <small></small></p></div>
+        </fieldset>
+        <fieldset id="rt-b-fields" aria-label="橙機の部品とカード"><legend>橙機</legend>
+          <label>脚 <select id="rt-b-legs" aria-describedby="rt-b-legs-note"></select></label>
+          <p id="rt-b-legs-note" class="rt-note">履帯には脚部方向に応じたゲーム内移動特性があります。</p>
+          <label>胴 <select id="rt-b-body"></select></label>
+          <label>頭 <select id="rt-b-head"></select></label>
+          <label>頭脳（方針・ルール式） <select id="rt-b-brain" aria-describedby="rt-b-brain-note"></select></label>
+          <label>思考エンジン <select id="rt-b-engine"></select></label>
+          <label>記憶枠 <select id="rt-b-memory" aria-describedby="rt-b-brain-note"></select></label>
+          <p id="rt-b-brain-note" class="rt-note">橙機は内蔵ルールで動きます。記憶枠を選択できますが、文書モードは青機専用です。</p>
+          <label>二枠武器（腕と肩を占有） <select id="rt-b-dual" aria-describedby="rt-b-dual-card"></select></label>
+          <div id="rt-b-dual-card" class="rt-card" hidden><i aria-hidden="true"></i><p><strong></strong> <small></small></p></div>
+          <p id="rt-b-dual-note" hidden>
+            二枠武器が腕と肩の両方を使っています。個別の選択はできません（「使わない」に戻すと元の選択になります）。
+          </p>
+          <label>腕の武器 <select id="rt-b-arm" aria-describedby="rt-b-arm-card"></select></label>
+          <div id="rt-b-arm-card" class="rt-card" hidden><i aria-hidden="true"></i><p><strong></strong> <small></small></p></div>
+          <label>肩の武器 <select id="rt-b-shoulder" aria-describedby="rt-b-shoulder-card"></select></label>
+          <div id="rt-b-shoulder-card" class="rt-card" hidden><i aria-hidden="true"></i><p><strong></strong> <small></small></p></div>
+        </fieldset>
+        <fieldset id="rt-docs">
+          <legend>ゲーム内の文書（任意）</legend>
+          <label class="rt-check"><input id="rt-docs-on" type="checkbox" /> 文書モードを使う</label>
+          <p class="rt-note">ROBOTS.md とスキルのMDは読み物です。中のコード、コマンド、リンク、道具の指定は実行も読み込みもせず、技やマクロにもなりません。下の「文書参照」を選ばない限り、1手ごとのモデル判断はありません。内容は保存されず、再読み込みで消えます。</p>
+          <p class="rt-note">スキルのMDには、任意で1個だけ <code>```robo-skill</code> ブロックを書けます。中身は <code>{"steps":["move-east","watch"]}</code> の形のJSONで、使えるカードは wait / watch / move-east / move-west / move-north / move-south / attack / attack-arm / attack-shoulder の1〜8手です（装備枠のカードはルール併用で別の駒が見えている間だけ使えます）。下の「文書参照」を選んだ試合で、モデルがこのスキルを選んだときだけ、判断ごとに1手ずつ使います。それ以外では駒は動きません。ブロックのないMDは参考文書です。</p>
+          <p id="rt-docs-count" role="status"></p>
+          <p id="rt-docs-steps" role="status"></p>
+          <ul id="rt-docs-errors" role="status"></ul>
+          <label>ROBOTS.md <textarea id="rt-docs-robots" rows="6" spellcheck="false"></textarea></label>
+          <label>MODE.md（任意。モード切替の特殊チップ用。使える間は ROBOTS.md の代わりの読み物で、文字数はメモリの上限の半分まで・ROBOTS.md とは別に数えます） <textarea id="rt-docs-mode" rows="4" spellcheck="false"></textarea></label>
+          <div id="rt-docs-skills"></div>
+          <button id="rt-docs-add" type="button">スキルを追加</button>
+          <label>MDファイルを読み込む（UTF-8。ROBOTS.md と MODE.md 以外はファイル名がスキル名） <input id="rt-docs-file" type="file" accept=".md" multiple /></label>
+          <p id="rt-docs-import" role="status"></p>
+          <details>
+            <summary>ローカルモデルで性格を分類（任意・試合前のみ）</summary>
+            <p class="rt-note">ボタンを押したときだけ、上の文書と性格の一覧をこの端末のサーバーへ1回送ります。文書モードで本文があり、モデル名を入れると押せます。</p>
+            <label>接続先 <input id="rt-llm-url" type="text" placeholder="http://127.0.0.1:8080/v1" /></label>
+            <label>モデル名 <input id="rt-llm-model" type="text" /></label>
+            <button id="rt-llm-ask" type="button" disabled>性格を分類する</button>
+            <p id="rt-llm-result" role="status"></p>
+            <button id="rt-llm-accept" type="button" hidden>この性格を適用する</button>
+          </details>
+        </fieldset>
+        <fieldset id="rt-choice">
+          <legend>文書参照で黒子の「休む／注視／1マス移動／登録スキル」を選ぶ（任意・既定は非戦闘の試験モード）</legend>
+          <label class="rt-check"><input id="rt-choice-on" type="checkbox" /> この試合で文書参照を使う</label>
+          <p class="rt-note">オンにして開始すると、下の「ルール併用」がオフなら非戦闘の試験モードになり、黒子（青機）は「休む(wait)」「注視(watch)」か、自分の駒を東西南北へ1マス置き直すカード（盤の外と壁の方向は除く。北はマス目表示の上）か、文書に登録したカード列のスキル（1手目が今選べるもの）を1つ選び、橙機は休み続けます（ルール併用では下の説明のとおり）。スキルは判断ごとに1手ずつ使い、その間は問い合わせません。手が成立しないか次の手が選べなければ残りを捨てます。一時停止やオフでも捨てます。開始時の文書、接続先、モデル名を固定し、この端末のサーバーへモデル名、固定の指示、文書、自分のマス・EN・HP・向き・抽象行動と待ち時間・直前の判断とスキル進捗、別の駒の認識の真偽値、公開索敵点、10秒・20秒の公開通知（時刻と別の駒のその時点のセル）、経過時刻、判断番号、選べるカードと説明、選べるスキルのIDとカード列を繰り返し送ります（1件ずつ、1秒以上の間隔）。返答待ちや失敗のときは休みます。EN不足や、相手の駒がいるマスへの移動は、今のルールどおり不成立で休みます。文書モードで本文が必要です。試合中にオフにすると、始まった移動を終えた後は、その試合は最後まで休むだけになります。</p>
+          <label class="rt-check"><input id="rt-choice-rules" type="checkbox" aria-describedby="rt-choice-rules-note" /> ルール併用（開始時に固定）</label>
+          <p id="rt-choice-rules-note" class="rt-note">「この試合で文書参照を使う」もオンのときだけ効きます。非戦闘の試験モードではなくなり、橙機は内蔵ルールで普段どおり戦います。黒子の候補に「内蔵ルールに1手任せる(rule-turn)」が加わります。rule-turn でモデルが選ぶのは任せることだけで、その1手の中身は内蔵ルールが決めます（攻撃を含むことがあります）。別の駒が見えていて装備中のカードがある間は、「攻撃チップ(attack)」も候補になります。腕の枠（空なら肩の枠）のゲーム内カードを使い、成立はエンジンが判定します。モデルに送る項目は変わらず、カードの一覧が増えます。任せた判断では次の問い合わせを送らず、次の判断で最新のマスを送ります。rule-turn は直接選ぶときだけのカードで、スキルのカード列に書けるのは6種の非戦闘カードと attack です。文書参照をオフにすると黒子は休み続け、橙機は内蔵ルールのままです。</p>
+          <label>接続先 <input id="rt-choice-url" type="text" placeholder="http://127.0.0.1:8080/v1" /></label>
+          <label>モデル名 <input id="rt-choice-model" type="text" /></label>
+          <p id="rt-choice-error" role="alert"></p>
+          <p id="rt-choice-count"></p>
+          <p id="rt-choice-last"></p>
+          <p id="rt-choice-picked" role="status"></p>
+          <p id="rt-choice-skill" role="status"></p>
+          <p id="rt-choice-reply"></p>
+        </fieldset>
+        <p>重量・部品によるゲーム内の時間補正は現規格に従います。実際の時間は機体欄に表示します。</p>
+        <p id="rt-enemy"></p>
+      </form>
+
+      <section class="rt-robots" aria-label="機体の状態">
+        <p>各機体に見えるのは、向きを中心にした頭ごとの角度と半径の内側だけです。その外や遮蔽物に隠れた相手の現在の情報は、頭脳は使えません（観戦画面には両機を表示します）。両機のEN（エネルギー、ゲーム内ポイント）も観戦用の表示で、相手の今のENは頭脳に渡りません。例外として、10秒・20秒の公開通知（その時点のセル）と両機の索敵点は公開情報です。</p>
+        <article id="robot-a" class="robot team-a">
+          <h2>青機</h2>
+          <div class="gauge"><span>HP</span><i class="bar hp"><b data-field="hp-bar"></b></i><span data-field="hp"></span></div>
+          <div class="gauge"><span>EN</span><i class="bar energy"><b data-field="energy-bar"></b></i><span data-field="energy"></span></div>
+          <p class="detail" data-field="recovery"></p>
+          <p class="detail" data-field="stats"></p>
+          <p class="detail" data-field="costs"></p>
+          <p class="detail" data-field="head"></p>
+          <p class="detail" data-field="engine"></p>
+          <p class="detail" data-field="memory"></p>
+          <p class="detail" data-field="thinking"></p>
+          <p class="detail" data-field="action"></p>
+          <p class="detail" data-field="recoil"></p>
+          <p class="detail" data-field="stun"></p>
+          <p class="detail" data-field="sight"></p>
+          <p class="detail" data-field="score"></p>
+          <p class="detail" data-field="notice"></p>
+          <ul data-field="weapons" aria-label="青機の武器"></ul>
+        </article>
+        <article id="robot-b" class="robot team-b">
+          <h2>橙機</h2>
+          <div class="gauge"><span>HP</span><i class="bar hp"><b data-field="hp-bar"></b></i><span data-field="hp"></span></div>
+          <div class="gauge"><span>EN</span><i class="bar energy"><b data-field="energy-bar"></b></i><span data-field="energy"></span></div>
+          <p class="detail" data-field="recovery"></p>
+          <p class="detail" data-field="stats"></p>
+          <p class="detail" data-field="costs"></p>
+          <p class="detail" data-field="head"></p>
+          <p class="detail" data-field="engine"></p>
+          <p class="detail" data-field="memory"></p>
+          <p class="detail" data-field="thinking"></p>
+          <p class="detail" data-field="action"></p>
+          <p class="detail" data-field="recoil"></p>
+          <p class="detail" data-field="stun"></p>
+          <p class="detail" data-field="sight"></p>
+          <p class="detail" data-field="score"></p>
+          <p class="detail" data-field="notice"></p>
+          <ul data-field="weapons" aria-label="橙機の武器"></ul>
+        </article>
+      </section>
+
+      <section class="rt-log">
+        <h2 id="rt-log-title">出来事ログ（待機の開始は省略）</h2>
+        <ol id="rt-log" role="log" aria-live="off" aria-labelledby="rt-log-title" tabindex="0"></ol>
+      </section>
+    </main>
+  </body>
+</html>
