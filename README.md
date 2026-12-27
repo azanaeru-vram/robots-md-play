@@ -7,6 +7,8 @@
 
 - [αリーグWiki](https://fumi-aji.github.io/robots-md-play/wiki/)：歴代順位・機体構成・Reg.変更履歴。
 
+- [α12のリプレイ（84戦）](https://fumi-aji.github.io/robots-md-play/replay/)・[Toad展示戦（12戦）](https://fumi-aji.github.io/robots-md-play/replay/exhibition.html)：保存済みのゲーム内試合を観戦。
+
 この公開リポジトリは試遊版と大会履歴の静的ファイルのみです。ネット対戦、外部AIへの接続、モデルのインストールは必要ありません。リアルタイム版の3D表示はWebGL対応ブラウザで利用できます。
 
 3D表示: Three.js（MIT、[ライセンス](THREE-LICENSE.txt)）。
