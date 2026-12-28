@@ -1,5 +1,19 @@
 [
   {
+    "file": "alpha-19-d.html",
+    "season": 19,
+    "phase": "D",
+    "title": "α19 D リーグ戦",
+    "matches": 84
+  },
+  {
+    "file": "alpha-19-e.html",
+    "season": 19,
+    "phase": "E",
+    "title": "α19 E リーグ戦",
+    "matches": 84
+  },
+  {
     "file": "alpha-18-d.html",
     "season": 18,
     "phase": "D",
