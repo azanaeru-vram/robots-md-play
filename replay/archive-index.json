@@ -1,0 +1,86 @@
+[
+  {
+    "file": "alpha-17-d.html",
+    "season": 17,
+    "phase": "D",
+    "title": "α17 D リーグ戦",
+    "matches": 84
+  },
+  {
+    "file": "alpha-17-e.html",
+    "season": 17,
+    "phase": "E",
+    "title": "α17 E リーグ戦",
+    "matches": 84
+  },
+  {
+    "file": "alpha-16-d.html",
+    "season": 16,
+    "phase": "D",
+    "title": "α16 D リーグ戦",
+    "matches": 84
+  },
+  {
+    "file": "alpha-16-e.html",
+    "season": 16,
+    "phase": "E",
+    "title": "α16 E リーグ戦",
+    "matches": 84
+  },
+  {
+    "file": "alpha-15-d.html",
+    "season": 15,
+    "phase": "D",
+    "title": "α15 D リーグ戦",
+    "matches": 84
+  },
+  {
+    "file": "alpha-15-e.html",
+    "season": 15,
+    "phase": "E",
+    "title": "α15 E リーグ戦",
+    "matches": 84
+  },
+  {
+    "file": "alpha-14.html",
+    "season": 14,
+    "phase": "league",
+    "title": "α14 リーグ戦",
+    "matches": 84
+  },
+  {
+    "file": "alpha-13.html",
+    "season": 13,
+    "phase": "league",
+    "title": "α13 リーグ戦",
+    "matches": 84
+  },
+  {
+    "file": "exhibition-counter-opus.html",
+    "season": 13,
+    "phase": "exhibition",
+    "title": "疾走機対α13優勝機エキシビション",
+    "matches": 8
+  },
+  {
+    "file": "index.html",
+    "season": 12,
+    "phase": "league",
+    "title": "α12 リーグ戦",
+    "matches": 84
+  },
+  {
+    "file": "exhibition-v2.html",
+    "season": 12,
+    "phase": "exhibition",
+    "title": "Toad 軽量機・改良版エキシビション",
+    "matches": 12
+  },
+  {
+    "file": "exhibition.html",
+    "season": 12,
+    "phase": "exhibition",
+    "title": "Toad 軽量機エキシビション",
+    "matches": 12
+  }
+]
