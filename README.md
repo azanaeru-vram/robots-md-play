@@ -11,6 +11,7 @@
 - [規格と大会ルールの変更履歴](https://fumi-aji.github.io/robots-md-play/wiki/changes.html)：過去シーズンの規格と大会方式を確認。
 - [αリーグWiki](https://fumi-aji.github.io/robots-md-play/wiki/)：18シーズン、2,068公式戦、延べ159機の歴代順位・構成・Reg.変更履歴・採用数と勝率。
 - [パーツ採用数・勝率の推移](https://fumi-aji.github.io/robots-md-play/wiki/parts.html)：D/E別のカテゴリ比較。
+- [全10モデルのチームページ](https://fumi-aji.github.io/robots-md-play/wiki/models.html)：公式戦績・登録機体・配色・確認済み設計モデル設定。
 - 最新α18：[Dリプレイ（84戦）](https://fumi-aji.github.io/robots-md-play/replay/alpha-18-d.html)・[Eリプレイ（84戦）](https://fumi-aji.github.io/robots-md-play/replay/alpha-18-e.html)。公開リプレイ合計956戦。
 - [α12リプレイ](https://fumi-aji.github.io/robots-md-play/replay/)・[α13リプレイ](https://fumi-aji.github.io/robots-md-play/replay/alpha-13.html)・[展示戦](https://fumi-aji.github.io/robots-md-play/replay/exhibition.html)
 
