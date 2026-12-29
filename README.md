@@ -6,13 +6,13 @@
 - [初期リアルタイム版](https://azanaeru-vram.github.io/robots-md-play/realtime.html)：当初の3D試遊版。
 - [公開リアルタイム試遊版 Reg.0.0.24](https://azanaeru-vram.github.io/robots-md-play/latest/realtime.html)：両機の装備・色を設定可能。大会規格とは別です。
 - [ガレージ（旧公開試遊 Reg.0.0.24）](https://azanaeru-vram.github.io/robots-md-play/latest/garage.html)：公開試遊版の機体ギャラリー。現行リーグのカタログとは別です。
-- [現行ゲーム・リーグ規則 Reg.0.0.30](https://azanaeru-vram.github.io/robots-md-play/wiki/rules.html)：盤面・勝敗、D/E方式、BAN・採用枠。
-- [現行パーツカタログ Reg.0.0.30](https://azanaeru-vram.github.io/robots-md-play/wiki/catalog.html)：固定規格のゲーム内基礎値。
+- [現行ゲーム・リーグ規則 Reg.0.0.31](https://azanaeru-vram.github.io/robots-md-play/wiki/rules.html)：盤面・勝敗、D/E方式、BAN・採用枠。
+- [現行パーツカタログ Reg.0.0.31](https://azanaeru-vram.github.io/robots-md-play/wiki/catalog.html)：固定規格のゲーム内基礎値。
 - [規格と大会ルールの変更履歴](https://azanaeru-vram.github.io/robots-md-play/wiki/changes.html)：過去シーズンの規格と大会方式を確認。
-- [αリーグWiki](https://azanaeru-vram.github.io/robots-md-play/wiki/)：24シーズン、3,076公式戦、延べ243機の歴代順位・構成・Reg.変更履歴・採用数と勝率。
+- [αリーグWiki](https://azanaeru-vram.github.io/robots-md-play/wiki/)：25シーズン、3,244公式戦、延べ257機の歴代順位・構成・Reg.変更履歴・採用数と勝率。
 - [パーツ採用数・勝率の推移](https://azanaeru-vram.github.io/robots-md-play/wiki/parts.html)：D/E別のカテゴリ比較。
 - [全10モデルのチームページ](https://azanaeru-vram.github.io/robots-md-play/wiki/models.html)：公式戦績・登録機体・配色・確認済み設計モデル設定。
-- 最新α24：[Dリプレイ（84戦）](https://azanaeru-vram.github.io/robots-md-play/replay/alpha-24-d.html)・[Eリプレイ（84戦）](https://azanaeru-vram.github.io/robots-md-play/replay/alpha-24-e.html)。公開リプレイ合計1,964戦。
+- 最新α25：[Dリプレイ（84戦）](https://azanaeru-vram.github.io/robots-md-play/replay/alpha-25-d.html)・[Eリプレイ（84戦）](https://azanaeru-vram.github.io/robots-md-play/replay/alpha-25-e.html)。公開リプレイ合計2,132戦。
 - [α12リプレイ](https://azanaeru-vram.github.io/robots-md-play/replay/)・[α13リプレイ](https://azanaeru-vram.github.io/robots-md-play/replay/alpha-13.html)・[展示戦](https://azanaeru-vram.github.io/robots-md-play/replay/exhibition.html)
 
 試遊と大会の保存記録は別です。リプレイは保存された状態と補間演出によります。3D表示はWebGL対応ブラウザで利用できます。公開データはゲーム規則・パーツカタログ・構成・再生用ゲーム記録・結果です。内部の設計文書は掲載しません。
