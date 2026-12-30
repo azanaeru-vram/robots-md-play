@@ -11,7 +11,7 @@
 - [規格と大会ルールの変更履歴](https://azanaeru-vram.github.io/robots-md-play/wiki/changes.html)：過去シーズンの規格と大会方式を確認。
 - [αリーグWiki](https://azanaeru-vram.github.io/robots-md-play/wiki/)：28シーズン、3,748公式戦、延べ299機の歴代順位・構成・Reg.変更履歴・採用数と勝率。
 - [パーツ採用数・勝率の推移](https://azanaeru-vram.github.io/robots-md-play/wiki/parts.html)：D/E別のカテゴリ比較。
-- [全10モデルのチームページ](https://azanaeru-vram.github.io/robots-md-play/wiki/models.html)：公式戦績・登録機体・配色・確認済み設計モデル設定。
+- [全12モデルのチームページ](https://azanaeru-vram.github.io/robots-md-play/wiki/models.html)：公式戦績・登録機体・配色・確認済み設計モデル設定。
 - 最新α28：[Dリプレイ（84戦）](https://azanaeru-vram.github.io/robots-md-play/replay/alpha-28-d.html)・[Eリプレイ（84戦）](https://azanaeru-vram.github.io/robots-md-play/replay/alpha-28-e.html)。公開リプレイ合計2,636戦。
 - [過去リプレイ・アーカイブ](https://azanaeru-vram.github.io/robots-md-play/replay/archive.html)：過去の公式戦と展示戦をシーズン別に収録。
 
