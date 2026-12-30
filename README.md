@@ -9,10 +9,10 @@
 - [現行ゲーム・リーグ規則 Reg.0.0.33](https://azanaeru-vram.github.io/robots-md-play/wiki/rules.html)：盤面・勝敗、D/E方式、BAN・採用枠。
 - [現行パーツカタログ Reg.0.0.33](https://azanaeru-vram.github.io/robots-md-play/wiki/catalog.html)：固定規格のゲーム内基礎値。
 - [規格と大会ルールの変更履歴](https://azanaeru-vram.github.io/robots-md-play/wiki/changes.html)：過去シーズンの規格と大会方式を確認。
-- [αリーグWiki](https://azanaeru-vram.github.io/robots-md-play/wiki/)：27シーズン、3,580公式戦、延べ285機の歴代順位・構成・Reg.変更履歴・採用数と勝率。
+- [αリーグWiki](https://azanaeru-vram.github.io/robots-md-play/wiki/)：28シーズン、3,748公式戦、延べ299機の歴代順位・構成・Reg.変更履歴・採用数と勝率。
 - [パーツ採用数・勝率の推移](https://azanaeru-vram.github.io/robots-md-play/wiki/parts.html)：D/E別のカテゴリ比較。
 - [全10モデルのチームページ](https://azanaeru-vram.github.io/robots-md-play/wiki/models.html)：公式戦績・登録機体・配色・確認済み設計モデル設定。
-- 最新α27：[Dリプレイ（84戦）](https://azanaeru-vram.github.io/robots-md-play/replay/alpha-27-d.html)・[Eリプレイ（84戦）](https://azanaeru-vram.github.io/robots-md-play/replay/alpha-27-e.html)。公開リプレイ合計2,468戦。
+- 最新α28：[Dリプレイ（84戦）](https://azanaeru-vram.github.io/robots-md-play/replay/alpha-28-d.html)・[Eリプレイ（84戦）](https://azanaeru-vram.github.io/robots-md-play/replay/alpha-28-e.html)。公開リプレイ合計2,636戦。
 - [過去リプレイ・アーカイブ](https://azanaeru-vram.github.io/robots-md-play/replay/archive.html)：過去の公式戦と展示戦をシーズン別に収録。
 
 試遊と大会の保存記録は別です。リプレイは保存された状態と補間演出によります。3D表示はWebGL対応ブラウザで利用できます。公開データはゲーム規則・パーツカタログ・構成・再生用ゲーム記録・結果です。内部の設計文書は掲載しません。
